@@ -1,12 +1,5 @@
-import type {
-  Constellation,
-  bds,
-  tableaux,
-  types,
-  créerConstellation,
-} from "@constl/ipa";
-
-import deepcopy from "deepcopy";
+import type { Constellation, créerConstellation } from "@constl/ipa";
+import type { SchémaBd } from "@constl/interface/bds";
 
 import {
   ignorerNonDéfinis,
@@ -22,23 +15,30 @@ import {
   பங்கேற்பாளர்_நெடுவரிசை_அடையாளம்,
   பங்கேற்பாளர்_மாறி_அடையாளம்,
   அங்கீகார_தத_மீதரவு_சாபி,
-} from "@/மாறிலிகள்.js";
+} from "./மாறிலிகள்.js";
+import type {
+  DonnéesRangéeTableau,
+  DonnéesRangéeTableauAvecId,
+} from "@constl/interface/tableaux";
+import type { Oublier, PartielRécursif, Suivi } from "@constl/interface";
+import type { Métadonnées } from "@constl/interface/objets";
 
-const குறியீட்டு_இல்லாமல்_வார்ப்புரு = (
-  வார்ப்புரு: bds.schémaSpécificationBd,
-): bds.schémaSpécificationBd => {
-  வார்ப்புரு = deepcopy(வார்ப்புரு);
-  வார்ப்புரு.tableaux = வார்ப்புரு.tableaux.map((tableau) => ({
-    clef: tableau.clef,
-    cols: tableau.cols.map((col) => ({
-      idColonne: col.idColonne,
-      idVariable: col.idVariable,
-      optionnelle: col.optionnelle,
-    })),
-  }));
+const குறியீட்டு_இல்லாமல்_வார்ப்புரு = (வார்ப்புரு: SchémaBd): SchémaBd => {
+  வார்ப்புரு = structuredClone(வார்ப்புரு);
+  வார்ப்புரு.tableaux = Object.fromEntries(
+    Object.entries(வார்ப்புரு.tableaux)
+      .map(([clef, tableau]) => ({
+        clef: clef,
+        cols: tableau.cols.map((col) => ({
+          idColonne: col.idColonne,
+          idVariable: col.idVariable,
+        })),
+      }))
+      .map(({ clef, cols }) => [clef, { cols }]),
+  );
   return வார்ப்புரு;
 };
-export type பரிந்துரை_வகை = { [சாபி: string]: types.élémentsBd };
+export type பரிந்துரை_வகை = DonnéesRangéeTableau;
 export type தேதியுடன்_பரிந்துரை_வகை<
   வ extends பரிந்துரை_வகை,
   தேதி_நெடுவரிசை_வ extends string = typeof தேதி_நெடுவரிசை_அடையாளம்,
@@ -57,8 +57,7 @@ export type பிணையம்_பரிந்துரை<
 
 export type அங்கீகரிக்கப்பட்ட_உறுப்படி_வகை<
   வ extends பரிந்துரை_வகை,
-  பங்கேற்பாளர்_நெடுவரிசை_வ extends
-    string = typeof பங்கேற்பாளர்_நெடுவரிசை_அடையாளம்,
+  பங்கேற்பாளர்_நெடுவரிசை_வ extends string = typeof பங்கேற்பாளர்_நெடுவரிசை_அடையாளம்,
   தேதி_நெடுவரிசை_வ extends string = typeof தேதி_நெடுவரிசை_அடையாளம்,
 > = தேதியுடன்_பரிந்துரை_வகை<வ, தேதி_நெடுவரிசை_வ> & {
   [பங்கேற்பாளர் in பங்கேற்பாளர்_நெடுவரிசை_வ]: string;
@@ -66,15 +65,14 @@ export type அங்கீகரிக்கப்பட்ட_உறுப்�
 
 export class கிளி<
   வ extends பரிந்துரை_வகை,
-  பங்கேற்பாளர்_நெடுவரிசை_வ extends
-    string = typeof பங்கேற்பாளர்_நெடுவரிசை_அடையாளம்,
+  பங்கேற்பாளர்_நெடுவரிசை_வ extends string = typeof பங்கேற்பாளர்_நெடுவரிசை_அடையாளம்,
   தேதி_நெடுவரிசை_வ extends string = typeof தேதி_நெடுவரிசை_அடையாளம்,
 > {
   விண்மீன்: ReturnType<typeof créerConstellation>;
 
-  அட்டவணை_சாபி: string;
+  அட்டவணை_அடையாளம்: string;
   குழு_அடையாளம்: string;
-  வார்ப்புரு: bds.schémaSpécificationBd;
+  வார்ப்புரு: SchémaBd;
 
   மாறிலிகள்: Omit<
     typeof முன்னிருப்பாக_மாறிலிகள்,
@@ -86,26 +84,26 @@ export class கிளி<
 
   constructor({
     விண்மீன்,
-    அட்டவணை_சாபி,
+    அட்டவணை_அடையாளம்,
     குழு_அடையாளம்,
     வார்ப்புரு,
     மாறிலிகள்,
   }: {
     விண்மீன்: Constellation;
-    அட்டவணை_சாபி: string;
+    அட்டவணை_அடையாளம்: string;
     குழு_அடையாளம்: string;
-    வார்ப்புரு: bds.schémaSpécificationBd;
+    வார்ப்புரு: SchémaBd;
     மாறிலிகள்?: Partial<
       கிளி<வ, பங்கேற்பாளர்_நெடுவரிசை_வ, தேதி_நெடுவரிசை_வ>["மாறிலிகள்"]
     >;
   }) {
     this.விண்மீன் = விண்மீன்;
 
-    this.அட்டவணை_சாபி = அட்டவணை_சாபி;
+    this.அட்டவணை_அடையாளம் = அட்டவணை_அடையாளம்;
     this.குழு_அடையாளம் = குழு_அடையாளம்;
     வார்ப்புரு = கிளி.வார்ப்புரு_தயாரிப்பு({
       வார்ப்புரு,
-      அட்டவணை_சாபி,
+      அட்டவணை_அடையாளம்,
       குழு_அடையாளம்,
       மாறிலிகள்,
     });
@@ -115,23 +113,21 @@ export class கிளி<
 
   static வார்ப்புரு_தயாரிப்பு({
     வார்ப்புரு,
-    அட்டவணை_சாபி,
+    அட்டவணை_அடையாளம்,
     குழு_அடையாளம்,
     மாறிலிகள்,
   }: {
-    வார்ப்புரு: bds.schémaSpécificationBd;
-    அட்டவணை_சாபி: string;
+    வார்ப்புரு: SchémaBd;
+    அட்டவணை_அடையாளம்: string;
     குழு_அடையாளம்: string;
     மாறிலிகள்?: Partial<{
       தேதி_நெடுவரிசை_அடையாளம்: string;
       தேதி_மாறி_அடையாளம்: string;
     }>;
-  }): bds.schémaSpécificationBd {
-    const நகல்: bds.schémaSpécificationBd = deepcopy(வார்ப்புரு);
+  }): SchémaBd {
+    const நகல்: SchémaBd = structuredClone(வார்ப்புரு);
 
-    const வேண்டிய_அட்டவணை = நகல்.tableaux.find(
-      (அட்டவணை) => அட்டவணை.clef === அட்டவணை_சாபி,
-    );
+    const வேண்டிய_அட்டவணை = நகல்.tableaux[அட்டவணை_அடையாளம்];
 
     if (!வேண்டிய_அட்டவணை)
       throw new Error("அட்டவணை சாபி அட்டவணை வார்ப்புரில் கிடைத்ததில்லை.");
@@ -143,16 +139,9 @@ export class கிளி<
     if (!தேதி_நெடுவரிசை_உள்ளதா) {
       வேண்டிய_அட்டவணை.cols.push({
         idVariable: மாறிலிகள்?.தேதி_மாறி_அடையாளம் || தேதி_மாறி_அடையாளம்,
-        idColonne:
-          மாறிலிகள்?.தேதி_நெடுவரிசை_அடையாளம் || தேதி_நெடுவரிசை_அடையாளம்,
+        idColonne: மாறிலிகள்?.தேதி_நெடுவரிசை_அடையாளம் || தேதி_நெடுவரிசை_அடையாளம்,
       });
-      நகல்.tableaux = நகல்.tableaux.map((அ) => {
-        if (அ.clef === அட்டவணை_சாபி) {
-          return வேண்டிய_அட்டவணை;
-        } else {
-          return அ;
-        }
-      });
+      நகல்.tableaux[அட்டவணை_அடையாளம்] = வேண்டிய_அட்டவணை;
     }
 
     if (!நகல்.nuées) {
@@ -162,6 +151,7 @@ export class கிளி<
     if (!நகல்.nuées.includes(குழு_அடையாளம்)) {
       நகல்.nuées.push(குழு_அடையாளம்);
     }
+    நகல்.clefUnique = குழு_அடையாளம்;
 
     return நகல்;
   }
@@ -169,59 +159,63 @@ export class கிளி<
   static async உருவாக்கு({
     விண்மீன்,
     வார்ப்புரு,
-    அட்டவணை_சாபி,
+    அட்டவணை_அடையாளம்,
     பேற்றோர்,
     மாறிலிகள்,
   }: {
     விண்மீன்: Constellation;
-    வார்ப்புரு: bds.schémaSpécificationBd;
-    அட்டவணை_சாபி: string;
+    வார்ப்புரு: SchémaBd;
+    அட்டவணை_அடையாளம்: string;
     பேற்றோர்?: string;
     மாறிலிகள்?: Partial<typeof முன்னிருப்பாக_மாறிலிகள்>;
   }): Promise<string> {
-
     const குழு_அடையாளம் = await விண்மீன்.nuées.créerNuée({
-      nuéeParent: பேற்றோர்,
+      parent: பேற்றோர்,
     });
     வார்ப்புரு = this.வார்ப்புரு_தயாரிப்பு({
       வார்ப்புரு,
-      அட்டவணை_சாபி,
+      அட்டவணை_அடையாளம்,
       குழு_அடையாளம்,
       மாறிலிகள்,
     });
 
-    const அங்கீகரிக்கப்பட்ட_தரவுத்தளம்_வார்ப்புரு: bds.schémaSpécificationBd = {
+    const அங்கீகரிக்கப்பட்ட_தரவுத்தளம்_வார்ப்புரு: SchémaBd = {
       licence: வார்ப்புரு.licence,
       motsClefs: வார்ப்புரு.motsClefs,
-      tableaux: வார்ப்புரு.tableaux.map((அட்டவணை) => {
-        if (அட்டவணை.clef === அட்டவணை_சாபி) {
-          return {
-            clef: அட்டவணை.clef,
-            cols: [
-              ...அட்டவணை.cols,
+      tableaux: Object.fromEntries(
+        Object.keys(வார்ப்புரு.tableaux).map((சாபி) => {
+          if (சாபி === அட்டவணை_அடையாளம்) {
+            const அட்டவணை = வார்ப்புரு.tableaux[சாபி];
+            return [
+              சாபி,
               {
-                idColonne:
-                  மாறிலிகள்?.பங்கேற்பாளர்_நெடுவரிசை_அடையாளம் ||
-                  பங்கேற்பாளர்_நெடுவரிசை_அடையாளம்,
-                idVariable:
-                  மாறிலிகள்?.பங்கேற்பாளர்_மாறி_அடையாளம் ||
-                  பங்கேற்பாளர்_மாறி_அடையாளம்,
+                cols: [
+                  ...அட்டவணை.cols,
+                  {
+                    idColonne:
+                      மாறிலிகள்?.பங்கேற்பாளர்_நெடுவரிசை_அடையாளம் ||
+                      பங்கேற்பாளர்_நெடுவரிசை_அடையாளம்,
+                    idVariable:
+                      மாறிலிகள்?.பங்கேற்பாளர்_மாறி_அடையாளம் ||
+                      பங்கேற்பாளர்_மாறி_அடையாளம்,
+                  },
+                ],
               },
-            ],
-          };
-        } else {
-          return அட்டவணை;
-        }
-      }),
+            ];
+          } else {
+            return [சாபி, வார்ப்புரு.tableaux[சாபி]];
+          }
+        }),
+      ),
     };
 
     const தரவுத்தளம் = await விண்மீன்.bds.créerBdDeSchéma({
       schéma: அங்கீகரிக்கப்பட்ட_தரவுத்தளம்_வார்ப்புரு,
     });
-    await விண்மீன்.nuées.sauvegarderMétadonnéeNuée({
+    await விண்மீன்.nuées.sauvegarderMétadonnée({
       idNuée: குழு_அடையாளம்,
       clef: அங்கீகார_தத_மீதரவு_சாபி,
-      métadonnée: தரவுத்தளம்,
+      valeur: தரவுத்தளம்,
     });
     return குழு_அடையாளம்;
   }
@@ -229,49 +223,42 @@ export class கிளி<
   async அங்கீகரிக்கப்பட்ட_உறுப்படிகளை_கேள்ளு({
     செ,
   }: {
-    செ: types.schémaFonctionSuivi<
-      tableaux.élémentDonnées<
-        அங்கீகரிக்கப்பட்ட_உறுப்படி_வகை<
-          வ,
-          பங்கேற்பாளர்_நெடுவரிசை_வ,
-          தேதி_நெடுவரிசை_வ
-        >
+    செ: Suivi<
+      DonnéesRangéeTableauAvecId<
+        அங்கீகரிக்கப்பட்ட_உறுப்படி_வகை<வ, பங்கேற்பாளர்_நெடுவரிசை_வ, தேதி_நெடுவரிசை_வ>
       >[]
     >;
-  }): Promise<types.schémaFonctionOublier> {
+  }): Promise<Oublier> {
     return await suivreDeFonctionListe({
-      fListe: async (
-        {fSuivreRacine}: {fSuivreRacine: (parents: string[]) => Promise<void>,}
-      ): Promise<types.schémaFonctionOublier> => {
-        return await this.விண்மீன்.nuées.suivreNuéesParents({
+      fListe: async ({
+        fSuivreRacine,
+      }: {
+        fSuivreRacine: (parents: string[]) => Promise<void>;
+      }): Promise<Oublier> => {
+        return await this.விண்மீன்.nuées.suivreAscendants({
           idNuée: this.குழு_அடையாளம்,
           f: (பேற்றோர்கள்) =>
             fSuivreRacine([this.குழு_அடையாளம், ...பேற்றோர்கள்].reverse()),
         });
       },
       f: async (
-        உறுப்படிகள்: tableaux.élémentDonnées<
-          அங்கீகரிக்கப்பட்ட_உறுப்படி_வகை<
-            வ,
-            பங்கேற்பாளர்_நெடுவரிசை_வ,
-            தேதி_நெடுவரிசை_வ
-          >
+        உறுப்படிகள்: DonnéesRangéeTableauAvecId<
+          அங்கீகரிக்கப்பட்ட_உறுப்படி_வகை<வ, பங்கேற்பாளர்_நெடுவரிசை_வ, தேதி_நெடுவரிசை_வ>
         >[],
       ) => {
         return await செ(உறுப்படிகள்);
       },
-      fBranche: async ({id: அடையாளம், fSuivreBranche}: {
-        id: string,
-        fSuivreBranche: types.schémaFonctionSuivi<
-          tableaux.élémentDonnées<
-            அங்கீகரிக்கப்பட்ட_உறுப்படி_வகை<
-              வ,
-              பங்கேற்பாளர்_நெடுவரிசை_வ,
-              தேதி_நெடுவரிசை_வ
-            >
+      fBranche: async ({
+        id: அடையாளம்,
+        fSuivreBranche,
+      }: {
+        id: string;
+        fSuivreBranche: Suivi<
+          DonnéesRangéeTableauAvecId<
+            அங்கீகரிக்கப்பட்ட_உறுப்படி_வகை<வ, பங்கேற்பாளர்_நெடுவரிசை_வ, தேதி_நெடுவரிசை_வ>
           >[]
-        >,
-      }): Promise<types.schémaFonctionOublier> => {
+        >;
+      }): Promise<Oublier> => {
         return await suivreFonctionImbriquée({
           fRacine: async ({
             fSuivreRacine,
@@ -286,11 +273,11 @@ export class கிளி<
           f: ignorerNonDéfinis(fSuivreBranche),
           fSuivre: async ({
             id,
-            fSuivreBd,
+            fSuivre,
           }: {
             id: string;
-            fSuivreBd: types.schémaFonctionSuivi<
-              tableaux.élémentDonnées<
+            fSuivre: Suivi<
+              DonnéesRangéeTableauAvecId<
                 அங்கீகரிக்கப்பட்ட_உறுப்படி_வகை<
                   வ,
                   பங்கேற்பாளர்_நெடுவரிசை_வ,
@@ -299,16 +286,16 @@ export class கிளி<
               >[]
             >;
           }) => {
-            return await this.விண்மீன்.bds.suivreDonnéesDeTableauParClef<
+            return await this.விண்மீன்.bds.tableaux.suivreDonnées<
               அங்கீகரிக்கப்பட்ட_உறுப்படி_வகை<
                 வ,
                 பங்கேற்பாளர்_நெடுவரிசை_வ,
                 தேதி_நெடுவரிசை_வ
               >
             >({
-              idBd: id,
-              clefTableau: this.அட்டவணை_சாபி,
-              f: fSuivreBd,
+              idStructure: id,
+              idTableau: this.அட்டவணை_அடையாளம்,
+              f: fSuivre,
             });
           },
         });
@@ -320,49 +307,49 @@ export class கிளி<
     செ,
     சந்ததி = true,
   }: {
-    செ: types.schémaFonctionSuivi<பிணையம்_பரிந்துரை<வ, தேதி_நெடுவரிசை_வ>[]>;
+    செ: Suivi<பிணையம்_பரிந்துரை<வ, தேதி_நெடுவரிசை_வ>[]>;
     சந்ததி?: boolean;
-  }): Promise<types.schémaRetourFonctionRechercheParProfondeur> {
-    return await this.விண்மீன்.nuées.suivreDonnéesTableauNuée<
-      தேதியுடன்_பரிந்துரை_வகை<வ, தேதி_நெடுவரிசை_வ>
-    >({
-      idNuée: this.குழு_அடையாளம்,
-      clefTableau: this.அட்டவணை_சாபி,
-      héritage: சந்ததி ? ["descendance", "ascendance"] : ["ascendance"],
+  }): Promise<Oublier> {
+    return await this.விண்மீன்.nuées.tableaux.suivreDonnées({
+      idStructure: this.குழு_அடையாளம்,
+      idTableau: this.அட்டவணை_அடையாளம்,
+      héritage: {
+        descendance: சந்ததி,
+        ascendance: true,
+      },
       f: async (த) => {
         await செ(
           த.map((இ) => {
             return {
-              பங்கேற்பாளர்: இ.idCompte,
-              அடையாளம்: இ.élément.id,
-              பரிந்துரை: இ.élément.données,
+              பங்கேற்பாளர்: இ.idBd,
+              அடையாளம்: இ.données.id,
+              பரிந்துரை: இ.données.données as தேதியுடன்_பரிந்துரை_வகை<
+                வ,
+                தேதி_நெடுவரிசை_வ
+              >,
             };
           }),
         );
       },
-      nRésultatsDésirés: 1000,
     });
   }
 
   async என்_பரிந்துரைகளை_கேள்ளு({
     செ,
   }: {
-    செ: types.schémaFonctionSuivi<பிணையம்_பரிந்துரை<வ, தேதி_நெடுவரிசை_வ>[]>;
-  }): Promise<types.schémaFonctionOublier> {
-    return await this.விண்மீன்.bds.suivreDonnéesDeTableauUnique<
-      தேதியுடன்_பரிந்துரை_வகை<வ, தேதி_நெடுவரிசை_வ>
-    >({
-      schémaBd: this.வார்ப்புரு,
-      idNuéeUnique: this.குழு_அடையாளம்,
-      clefTableau: this.அட்டவணை_சாபி,
+    செ: Suivi<பிணையம்_பரிந்துரை<வ, தேதி_நெடுவரிசை_வ>[]>;
+  }): Promise<Oublier> {
+    return await this.விண்மீன்.bds.suivreDonnéesBdUnique({
+      schéma: this.வார்ப்புரு,
+      idTableau: this.அட்டவணை_அடையாளம்,
       f: async (பரிந்துரைகள்) => {
-        const பங்கேற்பாளர் = await this.விண்மீன்.obtIdCompte();
+        const பங்கேற்பாளர் = await this.விண்மீன்.compte.obtIdCompte();
         await செ(
           பரிந்துரைகள்.map((ப) => {
             return {
               பங்கேற்பாளர்,
               அடையாளம்: ப.id,
-              பரிந்துரை: ப.données,
+              பரிந்துரை: ப.données as தேதியுடன்_பரிந்துரை_வகை<வ, தேதி_நெடுவரிசை_வ>,
             };
           }),
         );
@@ -383,23 +370,25 @@ export class கிளி<
       return உறுப்படி as தேதியுடன்_பரிந்துரை_வகை<வ, தேதி_நெடுவரிசை_வ>;
     };
 
-    const அடையாளம் = await this.விண்மீன்.bds.ajouterÉlémentÀTableauUnique<
-      தேதியுடன்_பரிந்துரை_வகை<வ, தேதி_நெடுவரிசை_வ>
-    >({
-      schémaBd: this.வார்ப்புரு,
-      idNuéeUnique: this.குழு_அடையாளம்,
-      clefTableau: this.அட்டவணை_சாபி,
-      vals: தேதியை_சேரு(பரிந்துரை),
+    const தரவுத்தள_அடையாளம் = await this.விண்மீன்.bds.obtenirBdUnique({
+      schéma: this.வார்ப்புரு,
+    });
+    const அடையாளம் = await this.விண்மீன்.bds.tableaux.ajouterÉléments({
+      idStructure: தரவுத்தள_அடையாளம்,
+      idTableau: this.அட்டவணை_அடையாளம்,
+      éléments: [தேதியை_சேரு(பரிந்துரை)],
     });
 
     return அடையாளம்[0];
   }
 
   async பரிந்துரையை_நீக்கு({ அடையாளம் }: { அடையாளம்: string }) {
-    return await this.விண்மீன்.bds.effacerÉlémentDeTableauUnique({
-      schémaBd: this.வார்ப்புரு,
-      idNuéeUnique: this.குழு_அடையாளம்,
-      clefTableau: this.அட்டவணை_சாபி,
+    const தரவுத்தள_அடையாளம் = await this.விண்மீன்.bds.obtenirBdUnique({
+      schéma: this.வார்ப்புரு,
+    });
+    return await this.விண்மீன்.bds.tableaux.effacerÉlément({
+      idStructure: தரவுத்தள_அடையாளம்,
+      idTableau: this.அட்டவணை_அடையாளம்,
       idÉlément: அடையாளம்,
     });
   }
@@ -411,10 +400,12 @@ export class கிளி<
     பரிந்துரை: வ;
     அடையாளம்: string;
   }) {
-    await this.விண்மீன்.bds.modifierÉlémentDeTableauUnique({
-      schémaBd: this.வார்ப்புரு,
-      idNuéeUnique: this.குழு_அடையாளம்,
-      clefTableau: this.அட்டவணை_சாபி,
+    const தரவுத்தள_அடையாளம் = await this.விண்மீன்.bds.obtenirBdUnique({
+      schéma: this.வார்ப்புரு,
+    });
+    await this.விண்மீன்.bds.tableaux.modifierÉlément({
+      idStructure: தரவுத்தள_அடையாளம்,
+      idTableau: this.அட்டவணை_அடையாளம்,
       vals: பரிந்துரை,
       idÉlément: அடையாளம்,
     });
@@ -424,31 +415,24 @@ export class கிளி<
     செ,
     அடையாளம்,
   }: {
-    செ: types.schémaFonctionSuivi<string>;
+    செ: Suivi<string>;
     அடையாளம்?: string;
-  }): Promise<types.schémaFonctionOublier> {
-    const இறுதியான_செயலி = async (மீத்தரவு: {
-      [clef: string]: types.élémentsBd;
-    }) => {
-      const தரவுத்தள_அடையாளம் =
-        மீத்தரவு[this.மாறிலிகள்.அங்கீகார_தத_மீதரவு_சாபி];
-      if (typeof தரவுத்தள_அடையாளம் === "string")
-        return await செ(தரவுத்தள_அடையாளம்);
+  }): Promise<Oublier> {
+    const இறுதியான_செ = async (மீத்தரவு: PartielRécursif<Métadonnées>) => {
+      const தரவுத்தள_அடையாளம் = மீத்தரவு[this.மாறிலிகள்.அங்கீகார_தத_மீதரவு_சாபி];
+      if (typeof தரவுத்தள_அடையாளம் === "string") return await செ(தரவுத்தள_அடையாளம்);
     };
-    return await this.விண்மீன்.nuées.suivreMétadonnéesNuée({
-      idNuée: அடையாளம் || this.குழு_அடையாளம்,
-      f: இறுதியான_செயலி,
-      hériter: false,
+    // À faire: avec `héritage` et puis nuées.suivreMétadonnées
+    return await this.விண்மீன்.nuées.suivreObjet({
+      idObjet: அடையாளம் || this.குழு_அடையாளம்,
+      f: (தரவுகள்) => இறுதியான_செ(தரவுகள்.métadonnées || {}),
     });
   }
 
   async அங்கீகார_தரவுத்தள்ளத்தைப்_பெறு(): Promise<string> {
-    
-    const தரவுத்தள_அடையாளம் = await uneFois(
-      async (செ: types.schémaFonctionSuivi<string>) => {
-        return await this.அங்கீகார_தரவுத்தள்ளத்தைப்_கேள்ளு({ செ });
-      }
-    );
+    const தரவுத்தள_அடையாளம் = await uneFois(async (செ: Suivi<string>) => {
+      return await this.அங்கீகார_தரவுத்தள்ளத்தைப்_கேள்ளு({ செ });
+    });
     return தரவுத்தள_அடையாளம்;
   }
 
@@ -469,13 +453,9 @@ export class கிளி<
 
     const ஏற்கனவே_அங்கீகரிக்கப்பட்டவை = await uneFois(
       async (
-        செ: types.schémaFonctionSuivi<
-          tableaux.élémentDonnées<
-            அங்கீகரிக்கப்பட்ட_உறுப்படி_வகை<
-              வ,
-              பங்கேற்பாளர்_நெடுவரிசை_வ,
-              தேதி_நெடுவரிசை_வ
-            >
+        செ: Suivi<
+          DonnéesRangéeTableauAvecId<
+            அங்கீகரிக்கப்பட்ட_உறுப்படி_வகை<வ, பங்கேற்பாளர்_நெடுவரிசை_வ, தேதி_நெடுவரிசை_வ>
           >[]
         >,
       ) => {
@@ -497,25 +477,21 @@ export class கிளி<
       return இருக்கும்_உறுப்படி.id;
     } else {
       return (
-        await this.விண்மீன்.bds.ajouterÉlémentÀTableauParClef({
-          idBd: தரவுத்தள_அடையாளம்,
-          clefTableau: this.அட்டவணை_சாபி,
-          vals: பரிந்துரை_உறுப்படி,
+        await this.விண்மீன்.bds.tableaux.ajouterÉléments({
+          idStructure: தரவுத்தள_அடையாளம்,
+          idTableau: this.அட்டவணை_அடையாளம்,
+          éléments: [பரிந்துரை_உறுப்படி],
         })
       )[0];
     }
   }
 
-  async அங்கீகரிக்கப்பட்ட_உறுப்படியை_நீக்கு({
-    அடையாளம்,
-  }: {
-    அடையாளம்: string;
-  }) {
+  async அங்கீகரிக்கப்பட்ட_உறுப்படியை_நீக்கு({ அடையாளம் }: { அடையாளம்: string }) {
     const தரவுத்தள_அடையாளம் = await this.அங்கீகார_தரவுத்தள்ளத்தைப்_பெறு();
 
-    await this.விண்மீன்.bds.effacerÉlémentDeTableauParClef({
-      idBd: தரவுத்தள_அடையாளம்,
-      clefTableau: this.அட்டவணை_சாபி,
+    await this.விண்மீன்.bds.tableaux.effacerÉlément({
+      idStructure: தரவுத்தள_அடையாளம்,
+      idTableau: this.அட்டவணை_அடையாளம்,
       idÉlément: அடையாளம்,
     });
   }
@@ -529,34 +505,24 @@ export class கிளி<
   }) {
     const தரவுத்தள_அடையாளம் = await this.அங்கீகார_தரவுத்தள்ளத்தைப்_பெறு();
 
-    await this.விண்மீன்.bds.modifierÉlémentDeTableauParClef({
-      idBd: தரவுத்தள_அடையாளம்,
-      clefTableau: this.அட்டவணை_சாபி,
+    await this.விண்மீன்.bds.tableaux.modifierÉlément({
+      idStructure: தரவுத்தள_அடையாளம்,
+      idTableau: this.அட்டவணை_அடையாளம்,
       idÉlément: அடையாளம்,
       vals: {
         ...பரிந்துரை.பரிந்துரை,
-        [this.மாறிலிகள்.பங்கேற்பாளர்_நெடுவரிசை_அடையாளம்]:
-          பரிந்துரை.பங்கேற்பாளர்,
+        [this.மாறிலிகள்.பங்கேற்பாளர்_நெடுவரிசை_அடையாளம்]: பரிந்துரை.பங்கேற்பாளர்,
       },
     });
   }
 
   குறியீட்டு_நெடுவரிசைகள்_சமம்(
-    இ: அங்கீகரிக்கப்பட்ட_உறுப்படி_வகை<
-      வ,
-      பங்கேற்பாளர்_நெடுவரிசை_வ,
-      தேதி_நெடுவரிசை_வ
-    >,
-    ஈ: அங்கீகரிக்கப்பட்ட_உறுப்படி_வகை<
-      வ,
-      பங்கேற்பாளர்_நெடுவரிசை_வ,
-      தேதி_நெடுவரிசை_வ
-    >,
+    இ: அங்கீகரிக்கப்பட்ட_உறுப்படி_வகை<வ, பங்கேற்பாளர்_நெடுவரிசை_வ, தேதி_நெடுவரிசை_வ>,
+    ஈ: அங்கீகரிக்கப்பட்ட_உறுப்படி_வகை<வ, பங்கேற்பாளர்_நெடுவரிசை_வ, தேதி_நெடுவரிசை_வ>,
   ): boolean {
     const குறியீட்டு_நெடுவரிசைகள் =
-      this.வார்ப்புரு.tableaux
-        .find((அட்டவணை) => அட்டவணை.clef === this.அட்டவணை_சாபி)
-        ?.cols.filter((நெடுவரிசை) => நெடுவரிசை.index)
+      this.வார்ப்புரு.tableaux[this.அட்டவணை_அடையாளம்]?.cols
+        .filter((நெடுவரிசை) => நெடுவரிசை.index)
         .map((நெடுவரிசை) => நெடுவரிசை.idColonne) || [];
     return குறியீட்டு_நெடுவரிசைகள்.every(
       (நெடுவரிசை) => இ[நெடுவரிசை] === ஈ[நெடுவரிசை],
@@ -567,15 +533,11 @@ export class கிளி<
     செ,
     பரிந்துரைகள் = "எனது",
   }: {
-    செ: types.schémaFonctionSuivi<
-      அங்கீகரிக்கப்பட்ட_உறுப்படி_வகை<
-        வ,
-        பங்கேற்பாளர்_நெடுவரிசை_வ,
-        தேதி_நெடுவரிசை_வ
-      >[]
+    செ: Suivi<
+      அங்கீகரிக்கப்பட்ட_உறுப்படி_வகை<வ, பங்கேற்பாளர்_நெடுவரிசை_வ, தேதி_நெடுவரிசை_வ>[]
     >;
     பரிந்துரைகள்?: "எனது" | "அனைத்தும்";
-  }): Promise<types.schémaFonctionOublier> {
+  }): Promise<Oublier> {
     const தகவல்கள்: {
       அங்கீகரிக்கப்பட்டவை: அங்கீகரிக்கப்பட்ட_உறுப்படி_வகை<
         வ,
@@ -608,11 +570,7 @@ export class கிளி<
           const தேதி_முந்தையானது =
             முந்தையானது[this.மாறிலிகள்.தேதி_நெடுவரிசை_அடையாளம்];
           const தேதி_புதுசு = ப[this.மாறிலிகள்.தேதி_நெடுவரிசை_அடையாளம்];
-          if (
-            தேதி_முந்தையானது &&
-            தேதி_புதுசு &&
-            தேதி_புதுசு > தேதி_முந்தையானது
-          ) {
+          if (தேதி_முந்தையானது && தேதி_புதுசு && தேதி_புதுசு > தேதி_முந்தையானது) {
             உறுப்படிகள்.splice(உறுப்படிகள்.indexOf(முந்தையானது), 1);
             உறுப்படிகள்.push(ப);
           }
@@ -633,13 +591,14 @@ export class கிளி<
       return await செ(உறுப்படிகள்);
     };
 
-    const அங்கீகரிக்கப்பட்டவையை_மறந்துவிடு =
-      await this.அங்கீகரிக்கப்பட்ட_உறுப்படிகளை_கேள்ளு({
+    const அங்கீகரிக்கப்பட்டவையை_மறந்துவிடு = await this.அங்கீகரிக்கப்பட்ட_உறுப்படிகளை_கேள்ளு(
+      {
         செ: async (இ) => {
           தகவல்கள்.அங்கீகரிக்கப்பட்டவை = இ.map((ஈ) => ஈ.données);
           await செ_கடைசி();
         },
-      });
+      },
+    );
     const செ_மறந்துவிடு = [அங்கீகரிக்கப்பட்டவையை_மறந்துவிடு];
     if (பரிந்துரைகள் === "அனைத்தும்") {
       const பரிந்துரைக்கப்பட்டவையை_மறந்துவிடு = await this.பரிந்துரைகளை_கேள்ளு({
@@ -653,21 +612,19 @@ export class கிளி<
           await செ_கடைசி();
         },
       });
-      செ_மறந்துவிடு.push(பரிந்துரைக்கப்பட்டவையை_மறந்துவிடு.fOublier);
+      செ_மறந்துவிடு.push(பரிந்துரைக்கப்பட்டவையை_மறந்துவிடு);
     } else if (பரிந்துரைகள் === "எனது") {
-      const பரிந்துரைக்கப்பட்டவையை_மறந்துவிடு =
-        await this.என்_பரிந்துரைகளை_கேள்ளு({
-          செ: async (இ) => {
-            தகவல்கள்.பந்திருரைக்கப்பட்டவை = இ.map((ஈ) => {
-              return {
-                [this.மாறிலிகள்.பங்கேற்பாளர்_நெடுவரிசை_அடையாளம்]:
-                  ஈ.பங்கேற்பாளர்,
-                ...ஈ.பரிந்துரை,
-              };
-            });
-            await செ_கடைசி();
-          },
-        });
+      const பரிந்துரைக்கப்பட்டவையை_மறந்துவிடு = await this.என்_பரிந்துரைகளை_கேள்ளு({
+        செ: async (இ) => {
+          தகவல்கள்.பந்திருரைக்கப்பட்டவை = இ.map((ஈ) => {
+            return {
+              [this.மாறிலிகள்.பங்கேற்பாளர்_நெடுவரிசை_அடையாளம்]: ஈ.பங்கேற்பாளர்,
+              ...ஈ.பரிந்துரை,
+            };
+          });
+          await செ_கடைசி();
+        },
+      });
       செ_மறந்துவிடு.push(பரிந்துரைக்கப்பட்டவையை_மறந்துவிடு);
     }
 

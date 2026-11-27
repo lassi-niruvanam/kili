@@ -1,38 +1,8 @@
 {
+  "extends": "aegir/src/config/tsconfig.aegir.json",
   "compilerOptions": {
-    "allowJs": false,
-    "baseUrl": ".",
-    "declaration": true,
-    "esModuleInterop": true,
-    "incremental": true,
-    "importHelpers": true,
-    "jsx": "react",
-    "lib": ["dom", "esnext"],
-    "module": "esnext",
-    "moduleResolution": "node",
-    "noFallthroughCasesInSwitch": true,
-    "noImplicitReturns": true,
-    "noUnusedLocals": false,
-    "noUnusedParameters": false,
-    "paths": {
-      "@/*": ["மூலம்/*"]
-    },
-    "outDir": "./விநியோகம்",
-    "sourceMap": true,
-    "strict": true,
-    "strictPropertyInitialization": true,
-    "strictNullChecks": true,
-    "target": "esnext",
-    "useUnknownInCatchVariables": false,
-
-    "resolveJsonModule": true,
-    "skipLibCheck": true,
-    "experimentalDecorators": true,
-
-    "plugins": [
-      { "transform": "typescript-transform-paths" },
-      { "transform": "typescript-transform-paths", "afterDeclarations": true }
-    ]
+    "outDir": "விநியோகம்"
   },
-  "include": ["மூலம்", "சோதனை", "@வகைகள்"]
+
+  "include": ["மூலம்", "சோதனை"]
 }
