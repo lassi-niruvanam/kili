@@ -9,3 +9,4 @@
 node_modules
 விநியோகம்
 .npmrc
+tsconfig.build.tsbuildinfo
