@@ -1,6 +1,6 @@
 export const அங்கீகார_தத_மீதரவு_சாபி = "அங்கீகறிக்கப்பட்ட தரவுகள்";
 
-export const பங்கேற்பாளர்_நெடுவரிசை_அடையாளம் = "பங்கேற்பாளர்";
+export const பங்கேற்பாளர்_நெடுவரிசை_அடையாளம் = "பங்கேற்பாளர்கள்";
 export const பங்கேற்பாளர்_மாறி_அடையாளம் =
   "/orbitdb/zdpuAxqdx9cSPjsE7GpPFUfcvS6qZMEy6PddzzD6wwwW7kaPn";
 
