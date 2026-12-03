@@ -13,7 +13,7 @@ importers:
         version: 3.2.0
       '@orbitdb/core':
         specifier: ^4.0.0
-        version: 4.0.0
+        version: 4.0.3
     devDependencies:
       '@constl/interface':
         specifier: ^1.0.6
@@ -1656,6 +1656,14 @@ packages:
 
   '@orbitdb/core@4.0.0':
     resolution: {integrity: sha512-JPnoVzNYxJ8XxjXVzkuVOK/eLzz5xGzRHhPJaUdDhWwBDqvQkpks7bxL4qiA+HswN7EgyC6u20WIt62fRU9wDg==}
+    engines: {node: '>=22.0.0'}
+
+  '@orbitdb/core@4.0.1':
+    resolution: {integrity: sha512-PWSV+ObcTQONxzLbnhBmwmZuWrk+IKPxGn3sIOLX/5fHUFHwhuUyZi0vrDQsf6wsuy/QN0ZsMb9hdJbcDadf4g==}
+    engines: {node: '>=22.0.0'}
+
+  '@orbitdb/core@4.0.3':
+    resolution: {integrity: sha512-boYGjV68pDr4+I4hPFL07A//tTPYcH53JDx9quW0dcwBIT7vGXI+0wgLgOpKz4ZAuzBRb+d+zmqPk5Yr88yT7g==}
     engines: {node: '>=22.0.0'}
 
   '@orbitdb/feed-db@2.0.0':
@@ -5980,6 +5988,10 @@ packages:
     resolution: {integrity: sha512-6Lh3jQPLthYujSrlw6ccWXBGZTkoTCz27Hd92g79LH/kjAbgoEu0t442cCCNbegPSJsA0lwDX8z0bcKtkpA32g==}
     engines: {node: '>=18'}
 
+  p-queue@10.0.0:
+    resolution: {integrity: sha512-P2wrCri3bhGLPo3kX7qYVXbo/5GvaVATU0DpO24CbeT53Y4z35t8JUWku04ERpXHUYB5rPMi3TkWE3fmJgx5rA==}
+    engines: {node: '>=22'}
+
   p-queue@8.1.1:
     resolution: {integrity: sha512-aNZ+VfjobsWryoiPnEApGGmf5WmNsCo9xu8dfaYamG5qaLP7ClhLN6NgsFe6SwJ2UbLEBK5dv9x8Mn5+RVhMWQ==}
     engines: {node: '>=18'}
@@ -8524,7 +8536,7 @@ snapshots:
       '@libp2p/websockets': 10.1.26
       '@multiformats/multiaddr': 13.0.3
       '@multiformats/multiaddr-matcher': 3.0.2
-      '@orbitdb/core': 4.0.0
+      '@orbitdb/core': 4.0.1
       blockstore-core: 7.0.1
       blockstore-fs: 4.0.1
       blockstore-idb: 4.0.1
@@ -10129,6 +10141,32 @@ snapshots:
       p-queue: 8.1.1
       timeout-abort-controller: 3.0.0
       uint8arrays: 5.1.1
+
+  '@orbitdb/core@4.0.1':
+    dependencies:
+      '@ipld/dag-cbor': 9.2.7
+      '@libp2p/crypto': 5.2.0
+      any-signal: 4.2.0
+      it-pipe: 3.0.1
+      level: 10.0.0
+      lru: 3.1.0
+      multiformats: 13.4.2
+      p-queue: 10.0.0
+      timeout-abort-controller: 3.0.0
+      uint8arrays: 6.1.1
+
+  '@orbitdb/core@4.0.3':
+    dependencies:
+      '@ipld/dag-cbor': 9.2.7
+      '@libp2p/crypto': 5.2.0
+      any-signal: 4.2.0
+      it-pipe: 3.0.1
+      level: 10.0.0
+      lru: 3.1.0
+      multiformats: 13.4.2
+      p-queue: 10.0.0
+      timeout-abort-controller: 3.0.0
+      uint8arrays: 6.1.1
 
   '@orbitdb/feed-db@2.0.0(react-native@0.88.1(@babel/core@7.29.13(supports-color@10.2.2))(react@19.3.1)(supports-color@10.2.2))(supports-color@10.2.2)':
     dependencies:
@@ -15699,6 +15737,8 @@ snapshots:
       aggregate-error: 3.1.0
 
   p-map@7.1.1: {}
+
+  p-queue@10.0.0: {}
 
   p-queue@8.1.1:
     dependencies:
