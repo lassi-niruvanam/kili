@@ -13,7 +13,7 @@ importers:
         version: 3.2.0
       '@orbitdb/core':
         specifier: ^4.0.0
-        version: 4.0.3
+        version: 4.0.4
     devDependencies:
       '@constl/interface':
         specifier: ^1.0.6
@@ -1309,9 +1309,6 @@ packages:
   '@ipld/dag-cbor@11.0.0':
     resolution: {integrity: sha512-acQ7PkMIvGvEiMr+Fksl1sLgJKXrTiaKWAEmH1OJZKXwPGttuX5W1evOmH89jyF57yzE7/UqGM/pT05bB3348w==}
 
-  '@ipld/dag-cbor@9.2.7':
-    resolution: {integrity: sha512-ZmfXmElRWATr+hoUTSAOr6HUcjVhOcNHDqgczc76qte2DHHFEK0ZhNzUcdTDQhF/VSIvf2ioaRTRLWwLc83sNw==}
-
   '@ipld/dag-json@11.0.1':
     resolution: {integrity: sha512-cMDD0yWkUruqhbLDwAWaV5q92hYKQDP2xP0n+yZp0oxsC68Pw+xFZNc9rj0v2n5m5m/Aa1A+Qlb2tY3NjQMsWg==}
 
@@ -1412,9 +1409,6 @@ packages:
 
   '@libp2p/config@1.1.41':
     resolution: {integrity: sha512-LLXjBaig/wOH1LUe5iAf/lIXSN96V50rEO5/f8CE5+7bLRnNhqHGBe5zW3g2sUETYxILeJIu4ooy6mnQIrEhEQ==}
-
-  '@libp2p/crypto@5.2.0':
-    resolution: {integrity: sha512-nLKTzyX6PKQoGFrb+OKds4NyFnedBcCgr50jYd5sIwFPVOEiQiCYBeQSdBbqjn9crFFca/l7dxBcFtXQ5qKiVw==}
 
   '@libp2p/crypto@5.2.1':
     resolution: {integrity: sha512-bXWXA5PV5rvekuxGxFvG7K+cBa+fXbZL92wdgwowBT5n6tXGuqdzetZa9RYwyImVaMd1YzyYW/Ko7qBp/W9aPQ==}
@@ -1712,8 +1706,8 @@ packages:
   '@orbitdb/core-types@2.0.0':
     resolution: {integrity: sha512-iCSmXrbElVEN8qkqA2DbTdzM66z8dc5BllxHFLT6TxYguXoBdzf1TyYOpi7OVflD/YWi1AiWen01UdamAVaGlw==}
 
-  '@orbitdb/core@4.0.3':
-    resolution: {integrity: sha512-boYGjV68pDr4+I4hPFL07A//tTPYcH53JDx9quW0dcwBIT7vGXI+0wgLgOpKz4ZAuzBRb+d+zmqPk5Yr88yT7g==}
+  '@orbitdb/core@4.0.4':
+    resolution: {integrity: sha512-VBaCe2VHQ0qniCzEd6PiHSy74eYWenLvVtvaQMejEnctPLPWUN3Y9mozQ9N2XGXf8o6a0w6/Ud6S/7ydJS5umA==}
     engines: {node: '>=22.0.0'}
 
   '@orbitdb/feed-db@2.0.1':
@@ -2848,10 +2842,6 @@ packages:
 
   caniuse-lite@1.0.30001828:
     resolution: {integrity: sha512-7MWeT+3DlrpuDybTWHl4Zb1Z80Z1fLLnOXuBjDXebzDVcqnEWUlV8JcbASg8B8BhcW8QT2UiR1KAtzYFIZHZYA==}
-
-  cborg@5.1.11:
-    resolution: {integrity: sha512-oc6Pzg/gkTobxHZNgMmny+G99dOeBMbAmnGHcZWMKtolxZBIVwfi0Pj0khxEtNU8HMFdbT5sK0HmtgecDUPP0A==}
-    hasBin: true
 
   cborg@6.2.1:
     resolution: {integrity: sha512-DwiF3Jd5RW6kJuTQMzQb/sdZD03utp15EcQNOMTvE/ZYCdDPzETsGOY5lj8imKxbsEuYvOzcMSiKLiT4C2/2Lw==}
@@ -8391,7 +8381,7 @@ snapshots:
 
   '@constl/bohr-db@2.3.1(react-native@0.88.1(@babel/core@7.29.13(supports-color@10.2.2))(react@19.3.1)(supports-color@10.2.2))(supports-color@10.2.2)':
     dependencies:
-      '@orbitdb/core': 4.0.3
+      '@orbitdb/core': 4.0.4
       '@orbitdb/core-types': 2.0.0(react-native@0.88.1(@babel/core@7.29.13(supports-color@10.2.2))(react@19.3.1)(supports-color@10.2.2))(supports-color@10.2.2)
       '@orbitdb/feed-db': 2.0.1(supports-color@10.2.2)
       '@orbitdb/nested-db': 2.2.0(supports-color@10.2.2)
@@ -8460,7 +8450,7 @@ snapshots:
       '@multiformats/multiaddr': 13.0.3
       '@multiformats/multiaddr-matcher': 3.0.2
       '@noble/hashes': 2.5.0
-      '@orbitdb/core': 4.0.3
+      '@orbitdb/core': 4.0.4
       '@orbitdb/feed-db': 2.0.1(supports-color@10.2.2)
       '@orbitdb/nested-db': 2.2.0(supports-color@10.2.2)
       '@orbitdb/ordered-keyvalue-db': 2.0.1(supports-color@10.2.2)
@@ -8563,7 +8553,7 @@ snapshots:
       '@libp2p/yamux': 8.0.10
       '@multiformats/multiaddr': 13.0.3
       '@multiformats/multiaddr-matcher': 3.0.2
-      '@orbitdb/core': 4.0.3
+      '@orbitdb/core': 4.0.4
       blockstore-core: 7.0.1
       blockstore-fs: 4.0.1
       blockstore-idb: 4.0.1
@@ -9451,11 +9441,6 @@ snapshots:
       cborg: 7.0.0
       multiformats: 14.0.8
 
-  '@ipld/dag-cbor@9.2.7':
-    dependencies:
-      cborg: 5.1.11
-      multiformats: 13.4.2
-
   '@ipld/dag-json@11.0.1':
     dependencies:
       cborg: 6.2.1
@@ -9666,16 +9651,6 @@ snapshots:
       '@libp2p/keychain': 6.1.11
       '@libp2p/logger': 6.2.17
       interface-datastore: 10.0.1
-
-  '@libp2p/crypto@5.2.0':
-    dependencies:
-      '@libp2p/interface': 3.4.0
-      '@noble/curves': 2.4.0
-      '@noble/hashes': 2.4.0
-      multiformats: 14.0.8
-      protons-runtime: 7.1.2
-      uint8arraylist: 3.0.2
-      uint8arrays: 6.1.1
 
   '@libp2p/crypto@5.2.1':
     dependencies:
@@ -10450,15 +10425,14 @@ snapshots:
       - supports-color
       - utf-8-validate
 
-  '@orbitdb/core@4.0.3':
+  '@orbitdb/core@4.0.4':
     dependencies:
-      '@ipld/dag-cbor': 9.2.7
-      '@libp2p/crypto': 5.2.0
+      '@ipld/dag-cbor': 10.0.2
+      '@libp2p/crypto': 5.2.1
       any-signal: 4.2.0
-      it-pipe: 3.0.1
       level: 10.0.0
       lru: 3.1.0
-      multiformats: 13.4.2
+      multiformats: 14.0.8
       p-queue: 10.0.0
       timeout-abort-controller: 3.0.0
       uint8arrays: 6.1.1
@@ -10466,7 +10440,7 @@ snapshots:
   '@orbitdb/feed-db@2.0.1(supports-color@10.2.2)':
     dependencies:
       '@helia/libp2p': 2.2.0(supports-color@10.2.2)
-      '@orbitdb/core': 4.0.3
+      '@orbitdb/core': 4.0.4
       helia: 7.2.0(supports-color@10.2.2)
       tiny-typed-emitter: 2.1.0
     transitivePeerDependencies:
@@ -10478,7 +10452,7 @@ snapshots:
   '@orbitdb/nested-db@2.2.0(supports-color@10.2.2)':
     dependencies:
       '@helia/libp2p': 2.2.0(supports-color@10.2.2)
-      '@orbitdb/core': 4.0.3
+      '@orbitdb/core': 4.0.4
       helia: 7.2.0(supports-color@10.2.2)
       it-all: 3.0.11
       tiny-typed-emitter: 2.1.0
@@ -10491,7 +10465,7 @@ snapshots:
 
   '@orbitdb/ordered-keyvalue-db@2.0.1(supports-color@10.2.2)':
     dependencies:
-      '@orbitdb/core': 4.0.3
+      '@orbitdb/core': 4.0.4
       helia: 7.2.0(supports-color@10.2.2)
       it-all: 3.0.11
       tiny-typed-emitter: 2.1.0
@@ -10503,7 +10477,7 @@ snapshots:
 
   '@orbitdb/set-db@2.2.2(supports-color@10.2.2)':
     dependencies:
-      '@orbitdb/core': 4.0.3
+      '@orbitdb/core': 4.0.4
       helia: 7.2.0(supports-color@10.2.2)
       tiny-typed-emitter: 2.1.0
     transitivePeerDependencies:
@@ -11986,8 +11960,6 @@ snapshots:
   camelcase@9.0.0: {}
 
   caniuse-lite@1.0.30001828: {}
-
-  cborg@5.1.11: {}
 
   cborg@6.2.1: {}
 
